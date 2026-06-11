@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M&A AI Summit 2026 | Session Recap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface2: #f0f4f8;
+    --border: #d0d8e4;
+    --accent: #006FDF;
+    --accent2: #DF2935;
+    --text: #0d1b2e;
+    --muted: #5a6e87;
+    --warn: #DF2935;
+    --sourcing: #006FDF;
+    --finance: #00b4d8;
+    --fullcycle: #7c5cfc;
+    --legal: #DF2935;
+    --integration: #f0c040;
+    --lightning: #e040fb;
+    --practitioner: #40c4ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  /* HEADER */
+  .site-header {
+    border-bottom: 1px solid #d0d8e4;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #011232;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .site-header .logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+  .site-header .date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  /* HERO */
+  .hero {
+    padding: 80px 40px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid #d0d8e4;
+  }
+  .hero .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: #011232;
+  }
+  .hero h1 span {
+    color: var(--accent);
+  }
+  .hero .summary {
+    font-size: 17px;
+    color: #2a4060;
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero .stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat-item .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    color: #006FDF;
+  }
+  .stat-item .label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  /* THEME BANNER */
+  .theme-banner {
+    background: linear-gradient(135deg, #eef4fc 0%, #f4f8ff 100%);
+    border: 1px solid #c0d8f0;
+    border-radius: 4px;
+    padding: 24px 32px;
+    max-width: 960px;
+    margin: 40px auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .theme-banner .icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .theme-banner p {
+    font-size: 15px;
+    color: #1a2e42;
+    font-style: italic;
+  }
+  .theme-banner strong {
+    color: var(--accent);
+    font-style: normal;
+  }
+  /* FILTERS */
+  .filters {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    padding: 0 0px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-right: 4px;
+  }
+  .filter-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 2px;
+    border: 1px solid #c0ccd8;
+    background: #ffffff;
+    color: #5a6e87;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    color: var(--text);
+    border-color: var(--accent);
+    background: rgba(0,229,160,0.08);
+  }
+  .filter-btn[data-track="all"].active { border-color: var(--accent); color: var(--accent); background: rgba(0,111,223,0.08); }
+  .filter-btn[data-track="sourcing"].active { border-color: var(--sourcing); color: var(--sourcing); background: rgba(0,229,160,0.06); }
+  .filter-btn[data-track="finance"].active { border-color: var(--finance); color: var(--finance); background: rgba(92,184,255,0.06); }
+  .filter-btn[data-track="fullcycle"].active { border-color: var(--fullcycle); color: var(--fullcycle); background: rgba(124,92,252,0.06); }
+  .filter-btn[data-track="legal"].active { border-color: var(--legal); color: var(--legal); background: rgba(255,107,53,0.06); }
+  .filter-btn[data-track="integration"].active { border-color: var(--integration); color: var(--integration); background: rgba(240,192,64,0.06); }
+  .filter-btn[data-track="lightning"].active { border-color: var(--lightning); color: var(--lightning); background: rgba(224,64,251,0.06); }
+  .filter-btn[data-track="practitioner"].active { border-color: var(--practitioner); color: var(--practitioner); background: rgba(64,196,255,0.06); }
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 0px 80px;
+  }
+  .dot-yes { color: var(--accent); }
+  .dot-partial { color: var(--integration); }
+  .dot-no { color: var(--warn); }
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #d0d8e4;
+    padding: 40px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #8aaac8;
+    line-height: 1.8;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 640px) {
+    .site-header, .hero, .main { padding-left: 20px; padding-right: 20px; }
+    .filters { padding: 0 20px; }
+    .session-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    .hero .stats { gap: 24px; }
+    .theme-banner { padding: 20px; }
+  }
+  /* SESSION CARDS */
+  .sessions-list { display: flex; flex-direction: column; gap: 2px; }
+  .session-card {
+    background: #ffffff;
+    border: 1px solid #d0d8e4;
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .session-card:hover { border-color: #006FDF; }
+  .session-card.hidden { display: none; }
+  .session-card.open { border-color: #006FDF; }
+  .session-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    cursor: pointer;
+    padding: 0;
+    user-select: none;
+  }
+  .track-bar { width: 4px; align-self: stretch; flex-shrink: 0; }
+  .track-sourcing { background: #006FDF; }
+  .track-finance { background: #00b4d8; }
+  .track-fullcycle { background: #7c5cfc; }
+  .track-legal { background: #DF2935; }
+  .track-integration { background: #f0c040; }
+  .track-lightning { background: #e040fb; }
+  .track-practitioner { background: #40c4ff; }
+  .session-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    padding: 18px 24px;
+    gap: 16px;
+  }
+  .session-meta { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .session-company { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; color: #0d1b2e; }
+  .session-speaker { font-size: 12px; color: #5a6e87; font-family: 'IBM Plex Mono', monospace; }
+  .session-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+  .track-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .tag-sourcing { color: #006FDF; border-color: rgba(0,111,223,0.3); background: rgba(0,111,223,0.06); }
+  .tag-finance { color: #00b4d8; border-color: rgba(0,180,216,0.3); background: rgba(0,180,216,0.06); }
+  .tag-fullcycle { color: #7c5cfc; border-color: rgba(124,92,252,0.3); background: rgba(124,92,252,0.06); }
+  .tag-legal { color: #DF2935; border-color: rgba(223,41,53,0.3); background: rgba(223,41,53,0.06); }
+  .tag-integration { color: #f0c040; border-color: rgba(240,192,64,0.3); background: rgba(240,192,64,0.06); }
+  .tag-lightning { color: #e040fb; border-color: rgba(224,64,251,0.3); background: rgba(224,64,251,0.06); }
+  .tag-practitioner { color: #40c4ff; border-color: rgba(64,196,255,0.3); background: rgba(64,196,255,0.06); }
+  .chevron { color: #5a6e87; font-size: 14px; transition: transform 0.2s; }
+  .session-card.open .chevron { transform: rotate(180deg); }
+  .session-body {
+    display: none;
+    padding: 0 32px 32px 32px;
+    border-top: 1px solid #d0d8e4;
+  }
+  .session-card.open .session-body { display: block; }
+  .session-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 28px;
+  }
+  .insight-block h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #5a6e87;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d0d8e4;
+  }
+  .takeaway-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #1a2e42;
+  }
+  .takeaway-item::before { content: '\2192'; color: #006FDF; flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; margin-top: 1px; }
+  .pro-item, .con-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #1a2e42;
+  }
+  .pro-item::before { content: '+'; color: #006FDF; flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+  .con-item::before { content: '\2212'; color: #DF2935; flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+  .quote-block {
+    margin-top: 20px;
+    padding: 20px 24px;
+    background: #eef4fc;
+    border-left: 3px solid #006FDF;
+    font-style: italic;
+    font-size: 14px;
+    color: #2a4060;
+    line-height: 1.6;
+    grid-column: 1 / -1;
+  }
+  .website-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #006FDF;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,111,223,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.15s;
+  }
+  .website-link:hover { border-color: #006FDF; }
+  .recording-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    margin-left: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: #006FDF;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    vertical-align: middle;
+  }
+  .recording-btn:hover { background: #0058b8; }
+  .recording-btn svg { flex-shrink: 0; }
+  .session-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0; grid-column: 1 / -1; margin-top: 20px; }
+  .pricing-badge { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5a6e87; margin-top: 8px; }
+  .pricing-badge span { color: #0d1b2e; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="logo"><span style="color:#006FDF;">M&A</span> <span style="color:#ffffff;">Science</span></div>
+  <div class="date">AI Summit | June 10, 2026</div>
+</header>
+<section class="hero">
+  <div class="eyebrow">Post-Event Recap</div>
+  <h1>M&A AI Summit<br><span>2026 Session Guide</span></h1>
+  <p class="summary">12 vendors. Live demos. No pre-submitted questions. Here's what each tool does, what the practitioners said, and how they stack up.</p>
+  <div class="stats">
+    <div class="stat-item"><div class="num">12</div><div class="label">Vendors demoed</div></div>
+    <div class="stat-item"><div class="num">8hrs</div><div class="label">Live content</div></div>
+  </div>
+</section>
+<div class="theme-banner" style="padding: 20px 32px; margin: 32px auto; max-width:900px;">
+  <div class="icon">◈</div>
+  <p style="color:#1a2e42;"><strong style="color:#006FDF;">The theme from the day:</strong> AI is a powerhouse tool. But only as useful as the context you give it. Most of these founders don't see themselves as competing with Claude or ChatGPT: they fill the gaps general-purpose AI can't fill: proprietary data, deal-specific workflows, and the infrastructure layer that makes AI outputs actually usable across a deal team.</p>
+</div>
+<div class="main">
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+    <div class="filters" style="margin:0; padding:0; max-width:none;">
+      <span class="filter-label">Track:</span>
+      <button class="filter-btn active" data-track="all">All</button>
+      <button class="filter-btn" data-track="sourcing">Sourcing</button>
+      <button class="filter-btn" data-track="finance">Financial Diligence</button>
+      <button class="filter-btn" data-track="fullcycle">Full Lifecycle</button>
+      <button class="filter-btn" data-track="legal">Legal/Diligence</button>
+      <button class="filter-btn" data-track="integration">Integration</button>
+      <button class="filter-btn" data-track="lightning">Lightning</button>
+      <button class="filter-btn" data-track="practitioner">Practitioner</button>
+    </div>
+  </div>
+  <!-- SESSION CARDS -->
+  <div class="sessions-list" id="sessionsList">
+    <!-- GRATA -->
+    <div class="session-card" data-track="sourcing">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-sourcing"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Grata</div>
+            <div class="session-speaker">Nevin Raj, Co-Founder & GM · Interviewed by Donara Jaghinyan</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-sourcing">Sourcing</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Private market coverage is genuinely ahead of where most corp dev teams think it is: 21M+ companies, intent-to-sell signals, live deal tracking from a banker network</div>
+            <div class="takeaway-item">Grata claims 96% accuracy on intent-to-sell signals, predicting sale activity within 6-12 months based on company research behavior</div>
+            <div class="takeaway-item">Differentiation is in proprietary data layers (seller intent, live deal network, conference intelligence) that Claude can't replicate from public sources</div>
+            <div class="takeaway-item">Acquired by Datasite in late 2024: $500M+ being deployed to consolidate the sourcing data market (acquired SourceScrub, Value8, MergerLink, Silk)</div>
+            <div class="takeaway-item">MCP connector to Claude demonstrated live: run searches directly from Claude, pull results back into Grata for full data set</div>
+            <div class="pricing-badge">Pricing: <span>$6K–$12K/seat (tiered: Growth, Scale, Alpha). Alpha tier limits seller intent to ~10% of user base to maintain signal value</span></div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Strongest private market coverage for North America and Europe: not just AI-scraped, but human-annotated by a team of 600 researchers</div>
+            <div class="pro-item">Intent-to-sell signals are genuinely differentiated: no other sourcing tool showed this capability</div>
+            <div class="pro-item">Live deal network via MergerLink: bankers sharing real processes you can get into</div>
+            <div class="pro-item">Instant setup; CRM integration in 30 minutes</div>
+            <div class="con-item">Not built for LatAm, Africa, East Asia: core geos are North America, Europe, Australia/NZ</div>
+            <div class="con-item">Not suited for early-stage VC targets, real estate parcels, pharma patents: operating companies only</div>
+            <div class="con-item">Alpha tier (seller intent) limited to 10% of users by design: not accessible at lower tiers</div>
+            <div class="con-item">Datasite acquisition creates questions about product roadmap independence</div>
+          </div>
+          <div class="quote-block">"We have data on intent to sell. We know when companies are in market, when they're talking to advisors, signing up for data rooms. We calculate this at 96% accuracy: when we see a spike, very high chance that company is going to try to sell in the next 6-12 months." - Nevin Raj</div>
+          <div class="session-links">
+            <a class="website-link" href="https://grata.com" target="_blank">grata.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Grata%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- INVEN -->
+    <div class="session-card" data-track="sourcing">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-sourcing"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Inven</div>
+            <div class="session-speaker">Niilo Pirttijarvi, CEO & Co-Founder · Interviewed by Donara Jaghinyan</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-sourcing">Sourcing</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">AI-first from day one: no manual data annotators, all verification done with models. Company raised Series A in 2024, 30-person dev team</div>
+            <div class="takeaway-item">Global coverage strength: works wherever companies have websites. Solid Middle East, LATAM, South Africa coverage: more global than most competitors</div>
+            <div class="takeaway-item">Claude MCP integration shown live: search HVAC companies in Texas with owner nearing retirement age. AI delivers results with ownership/contact data automatically</div>
+            <div class="takeaway-item">Most common failure mode is entity retool: two companies with same name in different countries getting linked incorrectly, not outright data errors</div>
+            <div class="takeaway-item">Pipeline management is lightweight by design: not a replacement CRM; connects to HubSpot, Salesforce, Affinity, DealCloud</div>
+            <div class="pricing-badge">Pricing: <span>$5K–tens of thousands/year for individuals/teams; Big Four range into six figures. Free trial available</span></div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Best global coverage in the room: works in Middle East, LATAM, South Africa, anywhere with a web presence</div>
+            <div class="pro-item">Claude and ChatGPT integrations both work; built specifically for M&A workflows and deliverable templates (one-pager, timeline slides) built into the plugin</div>
+            <div class="pro-item">Honest about limits: explicitly says "use CapIQ for public company multiples, use Apollo for bulk outreach"</div>
+            <div class="pro-item">Instant setup, free trial offered without hesitation</div>
+            <div class="con-item">No manual human data review layer: pure AI verification means some errors won't be caught by the human eye</div>
+            <div class="con-item">Public company data is a known weak spot vs. FactSet, CapIQ</div>
+            <div class="con-item">Pipeline management lite: teams needing full CRM functionality should budget for that separately</div>
+          </div>
+          <div class="quote-block">"Getting from 0 to 95% accuracy is pretty easy. The most common data mistake isn't that a data point is incorrect: it's a missed linkage between companies. The harder part is entity retool." - Niilo Pirttijarvi</div>
+          <div class="session-links">
+            <a class="website-link" href="https://inven.ai" target="_blank">inven.ai ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Inven%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 4DEGREES -->
+    <div class="session-card" data-track="sourcing">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-sourcing"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">4Degrees</div>
+            <div class="session-speaker">Ablorde Ashigbi, CEO · Interviewed by Andrea Wroe</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-sourcing">Sourcing / CRM</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Relationship intelligence CRM built for private markets: not a sales tool skinned for M&A, built from scratch for deal teams</div>
+            <div class="takeaway-item">Auto-captures email and calendar interactions without manual data entry: relationship strength scored on reciprocity patterns, not raw interaction count</div>
+            <div class="takeaway-item">Slack/Teams integration shown live: ask "@4Degrees tell me about our relationship with [company]" like querying a teammate</div>
+            <div class="takeaway-item">Network Scout surfaces new companies entering your team's network via people connections: prior employers, portfolio companies of new contacts</div>
+            <div class="takeaway-item">Clear on what it doesn't do: no company discovery (Grata/Inven territory); focuses on relationships you already have or are building</div>
+            <div class="pricing-badge">Pricing: <span>$4K–low six figures/year depending on team size. Migration from existing CRM typically 1-2 months, low-to-mid five figures one-time</span></div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Relationship strength scoring is sophisticated: goes beyond interaction count to reciprocity, meeting types, content of communications</div>
+            <div class="pro-item">Slack/Teams integration genuinely changes how teams interact with deal data: conversational rather than dashboard-bound</div>
+            <div class="pro-item">Browser extension gives relationship "x-ray vision" on any company website or LinkedIn profile</div>
+            <div class="pro-item">SIM/pitch deck upload → auto-populate CRM fields via AI extraction</div>
+            <div class="con-item">Does not surface net-new targets: only manages relationships you already have. Must pair with a sourcing tool</div>
+            <div class="con-item">Off-the-cuff phone calls (not on calendar) can't be tracked. Apple limitation</div>
+            <div class="con-item">Migration from Salesforce/established CRM is real work: 1-2 months, services cost</div>
+          </div>
+          <div class="quote-block">"The piece that is proprietary to your organization is the internal context: the deals you're evaluating, the emails you're exchanging, the relationships your team has built. That's where 4Degrees and Claude become genuinely powerful together." - Ablorde Ashigbi</div>
+          <div class="session-links">
+            <a class="website-link" href="https://4degrees.ai" target="_blank">4degrees.ai ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/4Degrees%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- QUIKIRR -->
+    <div class="session-card" data-track="finance">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-finance"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">QuikIRR</div>
+            <div class="session-speaker">Dan Callahan, CEO & Co-Founder · Interviewed by Andrea Wroe</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-finance">Financial Diligence</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Pronounced "Quicker": deterministic Excel-native analytics for customer data cubes, P&L, and financial statement analysis</div>
+            <div class="takeaway-item">Core value prop: financial analysis has a right answer. LLMs are probabilistic and degrade over time; QuikIRR is deterministic and fully auditable to source data</div>
+            <div class="takeaway-item">Live demo showed customer data cube analysis: raw file in → structured cohort/retention/segmentation analysis → Excel workbook in ~3 minutes</div>
+            <div class="takeaway-item">Every output is formula-based in Excel: traceable to the underlying dataset, same as if a skilled analyst built it by hand</div>
+            <div class="takeaway-item">Data cleanup module detects duplicates, negative values, anomalies before analysis runs: designed to catch dirty data before it corrupts results</div>
+            <div class="pricing-badge">Pricing: <span>Several tens of thousands/year per firm. Enterprise (large funds) can reach six figures. Per-seat + base platform fee model</span></div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Deterministic outputs: no probabilistic drift, every formula auditable back to source data</div>
+            <div class="pro-item">Used alongside Claude/ChatGPT, not instead of them: handles the structured numerical work those tools aren't reliable for</div>
+            <div class="pro-item">Generalizes across thousands of messy real-world data sets: not trained on a handful of clean examples</div>
+            <div class="pro-item">Customizable output structure to match firm-specific presentation standards</div>
+            <div class="con-item">Not freeform: won't answer "what are the tax implications of this transaction structure." Built for specific financial analysis workflows</div>
+            <div class="con-item">Excel-only output: teams that want web-based dashboards will find this limiting</div>
+          </div>
+          <div class="quote-block">"Given a set of data and calculation rules, there is a right answer, and you have to get to that right answer every time. There is zero room for error. That's philosophically tough for an LLM to deliver repeatably." - Dan Callahan</div>
+          <div class="session-links">
+            <a class="website-link" href="https://quikirr.com" target="_blank">quikirr.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Quikirr%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- DEALROOM -->
+    <div class="session-card" data-track="fullcycle">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-fullcycle"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">DealRoom</div>
+            <div class="session-speaker">Greg Lord, CEO · Interviewed by Amy Weck</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-fullcycle">Full Lifecycle</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">M&A Operating System: pipeline → diligence → integration on one platform. Claims to cut total person-hours per deal in half</div>
+            <div class="takeaway-item">Two AI approaches: embedded AI within the SaaS app, and MCP connector for Claude/ChatGPT to trigger DealRoom workflows directly from those tools</div>
+            <div class="takeaway-item">LLM-agnostic by design: benchmarks Anthropic, OpenAI, Google on speed/cost/accuracy continuously, routes to best model per use case</div>
+            <div class="takeaway-item">Email integration shown live: AI scans incoming deal emails and attachments, surfaces updates for corp dev to approve/import into DealRoom pipeline with one click</div>
+            <div class="takeaway-item">Explicitly not for sell-side investment bankers (separate product: Firm Room) or granular integration project management (pairs with Smartsheet/Monday)</div>
+            <div class="pricing-badge">Pricing: <span>Per deal room ("room") not per user. Works for 2+ deals/year: explicitly not recommended for teams doing 0-1 deals/year</span></div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Only tool in the room covering the full pipeline-to-integration lifecycle on one platform</div>
+            <div class="pro-item">Per-deal pricing aligns cost to value: not penalized for bringing more people onto a strategic deal</div>
+            <div class="pro-item">SOC 2 certified; data never used for model training: important for sensitive deal docs</div>
+            <div class="pro-item">Diligence-to-integration handoff is built into the platform: preserves context across phases</div>
+            <div class="con-item">Not built for sell-side or for teams doing fewer than 2 deals/year</div>
+            <div class="con-item">Integration module is high-level program management only: tactical execution needs a separate tool</div>
+          </div>
+          <div class="quote-block">"The ability to actually take action on documents: not just analyze them: and move the deal forward from within Claude or ChatGPT: that's where the real value comes from. It's not either/or. It's 1+1=3." - Greg Lord</div>
+          <div class="session-links">
+            <a class="website-link" href="https://dealroom.net" target="_blank">dealroom.net ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/DealRoom%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- TOWER -->
+    <div class="session-card" data-track="legal">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-legal"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Tower</div>
+            <div class="session-speaker">Noah Walters, Co-Founder & CSO · Interviewed by Amy Weck</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-legal">Legal / Diligence</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">End-to-end diligence management: questionnaire tracking, data room organization, and bulk contract review: all three in one platform</div>
+            <div class="takeaway-item">Key insight: data input quality determines AI output quality. Tower's value is ensuring the AI is operating on a complete, organized, reliable dataset before any analysis runs</div>
+            <div class="takeaway-item">Auto-organizes messy data room uploads against a diligence questionnaire in minutes: renaming, filing, flagging incomplete document sets (missing amendments, unsigned contracts)</div>
+            <div class="takeaway-item">Operating at 95th percentile accuracy on legal benchmarks. Every AI answer has source language citation for human verification</div>
+            <div class="takeaway-item">Valsoft Corp case study: reduced external legal spend by hundreds of thousands in one year by insourcing confirmatory diligence reporting</div>
+            <div class="pricing-badge">Pricing: <span>Flexible: user-based or usage-based depending on team needs. Free one-month trial (full deal). Operational within an hour of setup</span></div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Strongest audit trail: every AI output has hoverable source citation, one-click to source document. Verification is fast</div>
+            <div class="pro-item">Free trial for a full deal: real evaluation, not a sandbox</div>
+            <div class="pro-item">Works for both buy-side and sell-side; law firms, serial acquirers, brokerages</div>
+            <div class="pro-item">Auto-flags missing signatures, missing amendments, expired documents on upload: immediate catch before review begins</div>
+            <div class="con-item">Not suited for low-document-volume deals: teams with ~50 documents don't need the infrastructure</div>
+            <div class="con-item">Y Combinator stage company: less enterprise track record than some alternatives</div>
+            <div class="con-item">Bulk review is a strength, but the biggest value is in the organization layer: which may require internal change management to adopt</div>
+          </div>
+          <div class="quote-block">"An AI efficiency gain is only real if it exceeds the verification cost. We make verification fast: every AI answer is cited to source language you can check with one click." - Noah Walters</div>
+          <div class="session-links">
+            <a class="website-link" href="https://withtower.com" target="_blank">withtower.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Tower%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SCHWEIGER / JOHN PALUSCI -->
+    <div class="session-card" data-track="practitioner">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-practitioner"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Schweiger Dermatology Group</div>
+            <div class="session-speaker">John Palusci, VP Strategic Finance · Hosted by Kison Patel</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-practitioner">Practitioner Session</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Real corp dev practitioner (170+ location dermatology group, 5-8 deals/year) showing his live Claude setup: built on nights and weekends over 1-2 months</div>
+            <div class="takeaway-item">Core message: AI is for everyone. You don't need to be technical to get started; you can get significant value from tools you already have</div>
+            <div class="takeaway-item">Built custom Claude skills for M&A diligence: P&L analysis, EMR review, quality of earnings prep: built specifically for for healthcare physician services deals</div>
+            <div class="takeaway-item">Running on HIPAA-compliant enterprise Claude setup: not a personal account. Security was a foundational requirement before any workflow was built</div>
+            <div class="takeaway-item">Demonstrated skill orchestration: multiple skills working together across a deal workflow, not just isolated prompts</div>
+            <div class="takeaway-item">The M&A Science MCP is the practitioner intelligence connector powering DealPilot's AI search capabilities</div>
+            <div class="takeaway-item">Built by <a href="https://wyecliff.ai" target="_blank" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(0,111,223,0.4);">Wyecliff AI</a>, the team behind M&A Science's AI infrastructure layer</div>
+          </div>
+          <div class="insight-block">
+            <h4>Key Lessons for Practitioners</h4>
+            <div class="pro-item">Start with the workflows where you're already doing the work manually: that's where the leverage is highest</div>
+            <div class="pro-item">Skills are the differentiator: the quality of your outputs is a function of how well you've defined the task, not just the model</div>
+            <div class="pro-item">HIPAA-compliant enterprise setups exist and aren't difficult to get approved: don't let security concerns be a reason not to start</div>
+            <div class="pro-item">Small deals (solo practices, $1-5M revenue) are where AI creates the most leverage: the work that still has to happen regardless of deal size</div>
+            <div class="con-item">Setup takes real time: this was a 1-2 month nights/weekends project, not a plug-and-play deployment</div>
+            <div class="con-item">Skill quality depends heavily on domain expertise: generic prompts produce generic outputs</div>
+          </div>
+          <div class="quote-block">"AI is for everyone. What I wanted to show is that it's so easy to get started: and you can get pretty far with the tools you probably already have on your desktop." - John Palusci</div>
+          <div class="session-links">
+            <a class="website-link" href="https://www.schweigerderm.com" target="_blank">schweigerderm.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/John%20P%20Session.mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- AFFINITY -->
+    <div class="session-card" data-track="sourcing">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-sourcing"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Affinity</div>
+            <div class="session-speaker">Rebecca Campbell, CTO · Interviewed by Ayelet Shipley</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-sourcing">Sourcing / CRM</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Relationship intelligence CRM for private capital: the value prop is knowing "who do we know at [company]" without hunting through Slack</div>
+            <div class="takeaway-item">Open platform strategy: meets customers where they are. If you want to update the CRM from Claude, do it. If you want to use ChatGPT for meeting prep, Affinity connects to it</div>
+            <div class="takeaway-item">SIM/pitch deck upload → auto-populate CRM fields is a newer feature generating strong customer response</div>
+            <div class="takeaway-item">Relationship strength ranking on warm intros is the primary use case: predicts value of a relationship, not just who you know</div>
+            <div class="takeaway-item">Roadmap is moving toward agents: the CRM evolving from system of record to a system that takes action autonomously on your behalf</div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">3,000+ investment teams as customers: proven at scale across private capital</div>
+            <div class="pro-item">Vertical SaaS advantage: meeting prep, relationship scoring, pipeline updates all optimized for private capital workflows specifically</div>
+            <div class="pro-item">Open platform doesn't lock you into Affinity's AI: you keep using the tools you prefer</div>
+            <div class="pro-item">Agent roadmap is directionally right for where deal teams are heading</div>
+            <div class="con-item">Overlaps with 4Degrees in several core use cases: procurement teams should run both against their specific workflow needs</div>
+            <div class="con-item">Not a sourcing tool: still need Grata/Inven for company discovery</div>
+          </div>
+          <div class="quote-block">"Generic LLMs don't know your firm's 10 years of relationship history. We don't want to compete with ChatGPT or Claude: we want to meet you where you're at and make sure your proprietary data is always available to whatever tool you're using." - Rebecca Campbell</div>
+          <div class="session-links">
+            <a class="website-link" href="https://affinity.co" target="_blank">affinity.co ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Affinity%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- KEYE -->
+    <div class="session-card" data-track="finance">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-finance"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Keye</div>
+            <div class="session-speaker">Rohan Parikh, CEO & Co-Founder · Interviewed by Ayelet Shipley</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-finance">Financial Diligence</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Deterministic quantitative analysis platform for PE diligence: co-founders from Goldman and Vista Equity; technical co-founder from Tesla and AI startups</div>
+            <div class="takeaway-item">Core argument: investors could only diligence 10-15% of deals that came across their desk. Keye enables another deal per year: a meaningful North Star for PE funds</div>
+            <div class="takeaway-item">Strong position on LLM limits: "anything below 100% accuracy on financial data is 100% inaccurate: you don't know which 10 numbers are wrong in a 300-number model"</div>
+            <div class="takeaway-item">Builds industry-standard and custom data packs: cohort analysis, retention, revenue segmentation, price-volume mix: from customer cubes and pipeline files</div>
+            <div class="takeaway-item">Odin AI agent (conversational interface) layered on top for questions and insights: but deterministic engine runs underneath</div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Clearest articulation of the determinism argument of any vendor: the 98% accuracy framing resonated strongly in the room</div>
+            <div class="pro-item">PE-specific: built specifically for for the actual quantitative workflows PE associates run, not a general tool adapted for finance</div>
+            <div class="pro-item">Can say no to a deal earlier with more confidence: the value of speed and clarity on bad deals is as high as the value on good ones</div>
+            <div class="con-item">PE-first focus means corp dev teams may find it less directly applicable to strategic acquirer diligence workflows</div>
+            <div class="con-item">Doesn't address qualitative diligence (management quality, customer interviews, commercial risk)</div>
+            <div class="con-item">Overlaps significantly with QuikIRR: procurement teams should compare these two directly</div>
+          </div>
+          <div class="quote-block">"Getting from 0 to 95% accuracy is easy. Getting to 95-100% is impossible because of the probabilistic nature. And you don't know where the 1% inaccuracy lies. That non-deterministic output: that reliability lapse: is the problem." - Rohan Parikh</div>
+          <div class="session-links">
+            <a class="website-link" href="https://keye.co" target="_blank">keye.co ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Keye%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ZUVA -->
+    <div class="session-card" data-track="legal">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-legal"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Zuva</div>
+            <div class="session-speaker">Noah Waisberg, CEO & Co-Founder · Interviewed by Kison Patel</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-legal">Legal / Diligence</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Noah Waisberg co-founded Kira Systems in 2011 (bootstrapped to 100+ people, $50M raised, sold to Litera in 2021). Zuva is the spinout: he kept the core AI and 30 of 180 people</div>
+            <div class="takeaway-item">Two primary use cases: (1) disclosure schedule prep and pre-diligence at big law firm quality for 10-20% of the cost; (2) bidder question management for sell-side processes</div>
+            <div class="takeaway-item">Sell-side focus is a genuine differentiator: no other vendor in the room addressed the seller's pain of running a process</div>
+            <div class="takeaway-item">Uses AI plus experienced big law lawyers to supervise output: hybrid AI-native services model, not pure software</div>
+            <div class="takeaway-item">Noah is author of "AI for Lawyers" (WSJ bestseller) and "Robbie the Robot Learns to Read" (2015): possibly the most experienced AI-in-law practitioner in the room</div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Deepest legal AI pedigree in the room by far: 15 years building AI for M&A legal work</div>
+            <div class="pro-item">Sell-side use case is underserved: disclosure schedule prep and bidder question management solve real pain nobody else addressed</div>
+            <div class="pro-item">Human-in-the-loop supervision model builds in quality assurance that pure AI tools don't have</div>
+            <div class="pro-item">API-first approach means it can power other products and workflows</div>
+            <div class="con-item">Primarily a services product wrapped around AI: less of a self-serve platform than other vendors</div>
+            <div class="con-item">Buy-side contract review is increasingly commoditized by general LLMs. Zuva's moat is strongest on the sell-side and in the data quality layer</div>
+            <div class="con-item">Pricing not discussed in detail during the session</div>
+          </div>
+          <div class="quote-block">"18 of the world's top 25 M&A lead table law firms were Kira customers. People who used our software said they could review contracts in about half the time with the same or better accuracy." - Noah Waisberg</div>
+          <div class="session-links">
+            <a class="website-link" href="https://zuva.ai" target="_blank">zuva.ai ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Zuva%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ONTRA -->
+    <div class="session-card" data-track="legal">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-legal"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Ontra</div>
+            <div class="session-speaker">Troy Pospisil, Founder & CEO · Interviewed by Nicole Markowski</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-legal">Legal / Compliance</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">450-person company serving ~1,500 private funds, asset managers, and investment banks: more established than most vendors in the room</div>
+            <div class="takeaway-item">Product suite across negotiation (NDA/contract automation), compliance (fund obligation tracking), and DDQ (due diligence questionnaire management)</div>
+            <div class="takeaway-item">AI-native services model: AI plus human-in-the-loop, not pure software. Relevant for high-volume, high-stakes workflows where 100% accuracy matters</div>
+            <div class="takeaway-item">DDQ product is newest: helps asset managers and PE funds respond to the growing volume of investor/LP due diligence questionnaire requests</div>
+            <div class="takeaway-item">Atlas entity management product is built specifically for for high-volume M&A transaction teams: not a horizontal tool adapted for PE</div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Most mature company in the room: 12-year track record, 1,500 fund clients, 450 employees</div>
+            <div class="pro-item">Human-in-the-loop model provides quality assurance that pure AI tools can't match for mission-critical legal workflows</div>
+            <div class="pro-item">Breadth of product suite means less vendor fragmentation for PE back-office operations</div>
+            <div class="pro-item">DDQ product addresses a genuinely painful and growing problem for fund managers</div>
+            <div class="con-item">Less focused on M&A transaction diligence specifically: strength is in back-office PE operations (fund docs, KYC, compliance)</div>
+            <div class="con-item">Services-heavy model means some workflows aren't fully self-serve</div>
+            <div class="con-item">Not the right fit for corp dev teams focused on transaction diligence rather than fund operations</div>
+          </div>
+          <div class="quote-block">"We combine artificial intelligence, workflow software, and in some cases human in the loop to basically solve the whole problem out of the box: so that firms don't have to deal with it and can focus on other things." - Troy Pospisil</div>
+          <div class="session-links">
+            <a class="website-link" href="https://www.ontra.ai" target="_blank">ontra.ai ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Ontra%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- TIGER TEAM M&A -->
+    <div class="session-card" data-track="fullcycle">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-fullcycle"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Tiger Team M&A</div>
+            <div class="session-speaker">Gwen Pope, Managing Partner & CEO · Interviewed by Nicole Markowski</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-fullcycle">Full Lifecycle</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Vertical AI platform for M&A integration built on 20+ years of practitioner experience at Google, Microsoft, eBay: not a consultant's framework wrapped in software</div>
+            <div class="takeaway-item">Core product is M&AOP: a living playbook platform that encodes the team's M&A framework and adapts to each serial acquirer's specific deal patterns, risks, and capabilities</div>
+            <div class="takeaway-item">Force multiplication is the primary value prop: enables lean teams and non-dedicated M&A participants to apply senior practitioner judgment consistently across concurrent deals</div>
+            <div class="takeaway-item">Strong on the "it depends" problem: framework handles the 80% of repeatable patterns; the platform surfaces where the 20% of genuine snowflake decisions need judgment</div>
+            <div class="takeaway-item">Explicitly not another checklist tool: the framework is opinionated and dynamic, not a static template library</div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Only integration-focused vendor in the room: addresses the stage where most M&A value is won or lost</div>
+            <div class="pro-item">Built by practitioners who ran integration at Google-scale: operational credibility is real</div>
+            <div class="pro-item">Vertical AI framing is right: built specifically for beats general-purpose for integration workflows</div>
+            <div class="pro-item">Addresses the earlier-than-you-think problem: integration planning that starts during diligence, not after close</div>
+            <div class="con-item">No pricing discussed during the session</div>
+            <div class="con-item">Demo time was limited: harder to evaluate the product depth versus the framework thinking</div>
+          </div>
+          <div class="quote-block">"Each deal's a snowflake: but that's also not true. It's dangerous to say we have a magic pattern, but it's equally dangerous to treat every deal as entirely unique. The framework handles the repeating 80%; you focus your judgment on the other 20%." - Gwen Pope</div>
+          <div class="session-links">
+            <a class="website-link" href="https://tigerteammna.com" target="_blank">tigerteammna.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Tiger%20Team%20M%26A%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MARVERI -->
+    <div class="session-card" data-track="legal">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-legal"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Marveri</div>
+            <div class="session-speaker">Connor Acle, Co-Founder & CEO · Interviewed by Nicole Markowski</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-legal">Legal / Diligence</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Key Takeaways</h4>
+            <div class="takeaway-item">Former M&A attorney (Connor) + MIT PhD in AI/ML (CTO) + Big Law M&A partner as Director of Product: the legal domain knowledge in the founding team is unusually deep</div>
+            <div class="takeaway-item">Works both buy-side and sell-side: sell-side prepares companies for diligence (document organization, disclosure schedules, issue flagging before disclosure); buy-side receives full day-one diligence reports</div>
+            <div class="takeaway-item">Document relationship graphing is the standout feature: the system maps how documents reference each other, links related files side-by-side, and flags missing referenced documents automatically</div>
+            <div class="takeaway-item">Automated disclosure schedule generation is the newest tool: upload the transaction agreement and the data room, wait up to 12 hours, receive complete, citable disclosure schedules ready for attorney review</div>
+            <div class="takeaway-item">Ensemble approach to accuracy: multiple AI models cross-check results; system flags uncertainty and errs toward over-inclusion rather than missing something important</div>
+            <div class="pricing-badge">Pricing: <span>Flexible: seat-based for law firms; project-based for corporates; bulk document packages available (few dollars per document). One onboarding call, plug-and-play setup</span></div>
+          </div>
+          <div class="insight-block">
+            <h4>Pros & Cons</h4>
+            <div class="pro-item">Best automated disclosure schedule capability shown in the room: nobody else demoed this end-to-end</div>
+            <div class="pro-item">Document relationship graph is genuinely differentiated: catches missing exhibits, cross-referenced documents, and broken doc chains that humans routinely miss</div>
+            <div class="pro-item">Designed for both sides of the transaction: sell-side prep is an underserved use case most vendors ignore</div>
+            <div class="pro-item">All outputs citable to source document; easy to verify and edit; exports to Excel and Word</div>
+            <div class="con-item">Best suited for smaller and mid-market transactions: max ~5,000 documents. Very large data rooms (tens of thousands of docs) are outside the current sweet spot</div>
+            <div class="con-item">Disclosure schedule generation takes up to 12 hours: not a real-time tool for that use case</div>
+          </div>
+          <div class="quote-block">"Getting 80% of the way there isn't as difficult as that last 20%. Ask your competitors: can they really close that gap? That's where we focus: end-to-end work, not just a co-pilot giving you a starting point." - Connor Acle</div>
+          <div class="session-links">
+            <a class="website-link" href="https://marveri.com" target="_blank">marveri.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Marveri%20(1).mp4" target="_blank">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg>
+              Watch Recording
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- LIGHTNING ROUND -->
+    <div class="session-card" data-track="lightning">
+      <div class="session-header" onclick="toggleCard(this)">
+        <div class="track-bar track-lightning"></div>
+        <div class="session-header-inner">
+          <div class="session-meta">
+            <div class="session-company">Lightning Round</div>
+            <div class="session-speaker">Wokelo · DealSage · Sc0red · PinpointAI · Hosted by Kison Patel</div>
+          </div>
+          <div class="session-right">
+            <span class="track-tag tag-lightning">Lightning Round</span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="session-grid">
+          <div class="insight-block">
+            <h4>Wokelo</h4>
+            <div class="takeaway-item">AI research and diligence platform for deal teams: shifting to an API/data model as customers want to control their own UX and workflow orchestration</div>
+            <a class="website-link" href="https://wokelo.com" target="_blank" style="margin-top:8px;">wokelo.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Wokelo.mp4" target="_blank" style="margin-top:8px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg> Watch Recording</a>
+          </div>
+          <div class="insight-block">
+            <h4>DealSage</h4>
+            <div class="takeaway-item">AI diligence tool focused on accelerating research and synthesis for deal teams</div>
+            <a class="website-link" href="https://dealsage.io" target="_blank" style="margin-top:8px;">dealsage.io ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/DealSage.mp4" target="_blank" style="margin-top:8px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg> Watch Recording</a>
+          </div>
+          <div class="insight-block">
+            <h4>Sc0red</h4>
+            <div class="takeaway-item">Risk scoring platform for M&A: quantifies deal risk across multiple dimensions to help prioritize diligence focus and make faster go/no-go decisions</div>
+            <a class="website-link" href="https://www.sc0red.com" target="_blank" style="margin-top:8px;">sc0red.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Sc0red.mp4" target="_blank" style="margin-top:8px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg> Watch Recording</a>
+          </div>
+          <div class="insight-block">
+            <h4>PinpointAI</h4>
+            <div class="takeaway-item">AI platform for M&A workflows focused on deal team efficiency and workflow automation</div>
+            <a class="website-link" href="https://pinpointai.com" target="_blank" style="margin-top:8px;">pinpointai.com ↗</a>
+            <a class="recording-btn" href="https://244261027.fs1.hubspotusercontent-na2.net/hubfs/244261027/Event%20Recordings/MA%20AI%20Summit/Pinpoint%20AI.mp4" target="_blank" style="margin-top:8px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="2,1 11,6 2,11" fill="white"/></svg> Watch Recording</a>
+          </div>
+          <div class="quote-block" style="grid-column: 1 / -1; margin-top:8px;">Lightning round format: 15 minutes per vendor, straight to demo. No slides. The best moment of the round was watching tools run live on real queries without prep time.</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /sessions-list -->
+</div>
+<footer style="background:#011232;">
+  <p style="font-size:18px; font-weight:700; color:#ffffff; font-family:'IBM Plex Sans',sans-serif; margin-bottom:12px; letter-spacing:-0.01em;"><span style="color:#006FDF;">M&A</span> Science</p>
+  <p>The Buy-Side Operating Standard · mascience.com<br>
+  Recordings and session summaries in <a href="https://mascience.com/membership">DealPilot</a> · <a href="https://mascience.com/membership">mascience.com/membership</a><br>
+  Questions? <a href="mailto:info@mascience.com">info@mascience.com</a></p>
+</footer>
+<script>
+function toggleCard(headerEl) {
+  const card = headerEl.closest('.session-card');
+  card.classList.toggle('open');
+}
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const track = this.dataset.track;
+    document.querySelectorAll('.session-card').forEach(card => {
+      if (track === 'all' || card.dataset.track === track) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+        card.classList.remove('open');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
